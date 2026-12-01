@@ -1,0 +1,48 @@
+{
+  "name": "subscription-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One subscription state for Google Play, App Store and Stripe: verified webhooks, state re-read from each store's API, idempotent and order-independent writes to MySQL.",
+  "license": "MIT",
+  "author": "Mathieu Bardey",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "build": "esbuild src/server.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/server.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node --env-file-if-exists=.env dist/server.mjs"
+  },
+  "dependencies": {
+    "@apple/app-store-server-library": "^3.1.0",
+    "@googleapis/androidpublisher": "^42.3.1",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.3.4",
+    "mysql2": "^3.26.0",
+    "stripe": "^23.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "prettier": "3.10.1",
+    "supertest": "^7.3.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "protobufjs": false
+  }
+}
